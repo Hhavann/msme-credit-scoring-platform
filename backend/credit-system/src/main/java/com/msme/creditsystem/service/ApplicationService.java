@@ -1,12 +1,10 @@
 package com.msme.creditsystem.service;
 
-import java.time.LocalDateTime;
-import java.util.UUID;
-
 import org.springframework.stereotype.Service;
-
 import com.msme.creditsystem.entity.Application;
 import com.msme.creditsystem.repository.ApplicationRepository;
+
+import java.time.LocalDateTime;
 
 @Service
 public class ApplicationService {
@@ -17,15 +15,10 @@ public class ApplicationService {
         this.repository = repository;
     }
 
-    public Application createApplication(UUID ownerId) {
+    public Application createApplication(Application application) {
 
-        Application app = new Application();
+        application.setSubmittedAt(LocalDateTime.now());
 
-        app.setApplicationId(UUID.randomUUID());
-        app.setOwnerId(ownerId);
-        app.setStatus("DRAFT");
-        app.setSubmittedAt(LocalDateTime.now());
-
-        return repository.save(app);
+        return repository.save(application);
     }
 }
