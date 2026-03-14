@@ -1,0 +1,127 @@
+.result-page {
+  min-height: 100vh;
+  background: #0D226B; /* Deep Navy background for authority */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.watermark {
+  position: absolute;
+  font-size: 15vw;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.03);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: rotate(-20deg);
+}
+
+.result-card {
+  width: 100%;
+  max-width: 550px;
+  background: white;
+  border-radius: 4px; /* Sharp corners for professional look */
+  box-shadow: 0 40px 100px rgba(0,0,0,0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 25px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+}
+
+.bank-logo { font-weight: 900; letter-spacing: -1px; color: #0D226B; }
+.bank-logo span { color: #FDBE34; }
+.doc-type { font-size: 10px; font-weight: 700; color: #94a3b8; }
+
+.status-banner {
+  padding: 12px;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: 1px;
+}
+.status-banner.approved { background: #ecfdf5; color: #10b981; }
+.status-banner.declined { background: #fef2f2; color: #ef4444; }
+
+.result-body { padding: 40px; }
+
+.main-offer-section { text-align: center; margin-bottom: 40px; }
+.main-offer-section .label { font-size: 12px; color: #64748b; text-transform: uppercase; }
+.amount-display { font-size: 48px; color: #0D226B; margin: 10px 0; font-weight: 800; }
+.grade-text { font-size: 14px; color: #64748b; }
+
+.terms-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: #eee;
+  border: 1px solid #eee;
+  margin-bottom: 30px;
+}
+
+.data-point {
+  background: white;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+.data-point span { font-size: 11px; color: #94a3b8; text-transform: uppercase; margin-bottom: 5px; }
+.data-point b { font-size: 18px; color: #1e293b; }
+.data-point.highlight b { color: #0D226B; }
+
+.info-box {
+  background: #f8fafc;
+  padding: 15px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.actions { padding: 0 40px 40px; display: flex; flex-direction: column; gap: 10px; }
+
+.btn-accept {
+  padding: 18px;
+  background: #0D226B;
+  color: white;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-download {
+  padding: 14px;
+  background: transparent;
+  border: 2px solid #0D226B;
+  color: #0D226B;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-link { background: none; border: none; color: #94a3b8; font-size: 13px; cursor: pointer; text-decoration: underline; margin-top: 10px; }
+
+.footer-seal {
+  background: #f8fafc;
+  padding: 20px;
+  text-align: center;
+  border-top: 1px solid #eee;
+}
+.seal { font-size: 10px; font-weight: 800; color: #cbd5e1; }
+.footer-seal p { font-size: 10px; color: #94a3b8; margin-top: 5px; }
+
+/* Print Styles */
+@media print {
+  .actions, .watermark { display: none; }
+  .result-page { background: white; padding: 0; }
+  .result-card { box-shadow: none; border: 1px solid #000; }
+}

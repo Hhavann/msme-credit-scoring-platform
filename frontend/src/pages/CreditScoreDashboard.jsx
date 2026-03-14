@@ -29,13 +29,21 @@ export default function CreditScoreDashboard() {
 
   useEffect(() => {
     if (data) {
-      gsap.from(".score-card", {
-        y: 40,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.15,
-        ease: "power3.out"
+      const ctx = gsap.context(() => {
+        gsap.from(".score-card", {
+          y: 30,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.1,
+          ease: "power3.out"
+        });
+        gsap.from(".score-header", {
+            opacity: 0,
+            y: -20,
+            duration: 1
+        });
       });
+      return () => ctx.revert();
     }
   }, [data]);
 
@@ -51,72 +59,81 @@ export default function CreditScoreDashboard() {
   const PIE_COLORS = ["#0D226B", "#FDBE34", "#94a3b8"];
 
   return (
-    <div className="score-page" ref={containerRef}>
-      <header className="score-header">
-        <h1>Credit Analysis</h1>
-        <p>Application ID: {data.applicationId}</p>
-      </header>
+    <div className="score-page">
+      {/* Background elements to prevent "blank" look */}
+      <div className="bg-blob blob-1"></div>
+      <div className="bg-blob blob-2"></div>
 
-      <div className="score-grid">
-        {/* Main Score Card */}
-        <div className="score-card main-score">
-          <h3>Total Credit Score</h3>
-          <div className="score-number">
-            {data.score.total} <span className="score-max">/ {data.score.maxPossible}</span>
-          </div>
-          <div className="score-status-badge">Healthy</div>
-        </div>
+      <div className="score-container" ref={containerRef}>
+        <header className="score-header">
+          <h1>Credit Analysis</h1>
+          <p>Application ID: <span>{data.applicationId}</span></p>
+        </header>
 
-        {/* Breakdown Chart */}
-        <div className="score-card">
-          <h3>Score Breakdown</h3>
-          <ResponsiveContainer width="100%" height={220}>
-            <PieChart>
-              <Pie
-                data={breakdownData}
-                dataKey="value"
-                innerRadius={60}
-                outerRadius={80}
-                paddingAngle={5}
-              >
-                {breakdownData.map((entry, index) => (
-                  <Cell key={`cell-${index}`} fill={PIE_COLORS[index]} />
-                ))}
-              </Pie>
-              <Tooltip />
-            </PieChart>
-          </ResponsiveContainer>
-        </div>
-
-        {/* Cash Flow Chart */}
-        <div className="score-card">
-          <h3>Cash Flow Trend</h3>
-          <ResponsiveContainer width="100%" height={220}>
-            <BarChart data={cashFlowData}>
-              <XAxis dataKey="month" axisLine={false} tickLine={false} />
-              <YAxis hide />
-              <Tooltip cursor={{fill: '#f8fafc'}} />
-              <Bar dataKey="val" fill="#0D226B" radius={[4, 4, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-
-        {/* Decision Card */}
-        <div className="score-card decision">
-          <h3>Loan Decision</h3>
-          <div className="decision-info">
-            <p>Status: <b className="status-approved">{data.decision.status}</b></p>
-            <p>Risk Grade: <b>{data.decision.grade}</b></p>
-            <hr />
-            <div className="loan-terms">
-              <p>Offer: <b>₹{data.decision.loanTerms.offeredAmount.toLocaleString()}</b></p>
-              <p>Interest: <b>{data.decision.loanTerms.interestRate}%</b></p>
-              <p>Tenure: <b>{data.decision.loanTerms.tenureMonths} Months</b></p>
+        <div className="score-grid">
+          {/* Main Score Card */}
+          <div className="score-card main-score">
+            <h3>Total Credit Score</h3>
+            <div className="score-number">
+              {data.score.total} <span className="score-max">/ {data.score.maxPossible}</span>
+            </div>
+            <div className={`score-status-badge ${data.decision.status.toLowerCase()}`}>
+                {data.decision.status}
             </div>
           </div>
-          <button className="offer-btn" onClick={() => navigate("/result")}>
-            View Full Offer
-          </button>
+
+          {/* Breakdown Chart */}
+          <div className="score-card">
+            <h3>Score Breakdown</h3>
+            <ResponsiveContainer width="100%" height={220}>
+              <PieChart>
+                <Pie
+                  data={breakdownData}
+                  dataKey="value"
+                  innerRadius={60}
+                  outerRadius={80}
+                  paddingAngle={5}
+                >
+                  {breakdownData.map((entry, index) => (
+                    <Cell key={`cell-${index}`} fill={PIE_COLORS[index]} />
+                  ))}
+                </Pie>
+                <Tooltip />
+              </PieChart>
+            </ResponsiveContainer>
+          </div>
+
+          {/* Cash Flow Chart */}
+          <div className="score-card">
+            <h3>Cash Flow Trend</h3>
+            <ResponsiveContainer width="100%" height={220}>
+              <BarChart data={cashFlowData}>
+                <XAxis dataKey="month" axisLine={false} tickLine={false} />
+                <YAxis hide />
+                <Tooltip cursor={{fill: '#f8fafc'}} />
+                <Bar dataKey="val" fill="#0D226B" radius={[4, 4, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+
+          {/* Decision Card */}
+          <div className="score-card decision">
+            <h3>Loan Decision</h3>
+            <div className="decision-info">
+              <div className="grade-box">
+                  <span>Risk Grade</span>
+                  <b>{data.decision.grade}</b>
+              </div>
+              <div className="loan-terms">
+                <div className="term-item"><span>Offer</span> <b>₹{data.decision.loanTerms.offeredAmount.toLocaleString()}</b></div>
+                <div className="term-item"><span>Interest</span> <b>{data.decision.loanTerms.interestRate}%</b></div>
+                <div className="term-item"><span>Tenure</span> <b>{data.decision.loanTerms.tenureMonths} Months</b></div>
+              </div>
+            </div>
+            <button className="offer-btn" onClick={() => navigate("/result")}>
+              View Full Offer Details
+            </button>
+          </div>
         </div>
       </div>
     </div>

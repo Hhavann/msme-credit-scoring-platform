@@ -1,0 +1,133 @@
+.admin-page {
+  padding: 60px 40px;
+  background: #f8fafc;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.admin-page h1 {
+  color: #0D226B;
+  font-weight: 800;
+  font-size: 28px;
+  margin: 0;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 12px;
+}
+
+.filter-bar button {
+  padding: 10px 20px;
+  border: 1px solid #e2e8f0;
+  background: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #64748b;
+  transition: all 0.2s ease;
+}
+
+.filter-bar button:hover {
+  border-color: #0D226B;
+  color: #0D226B;
+}
+
+.filter-bar button.active {
+  background: #0D226B;
+  color: white;
+  border-color: #0D226B;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+}
+
+.admin-card {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+  border: 1px solid #f1f5f9;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.admin-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+}
+
+.badge {
+  font-size: 11px;
+  background: #f1f5f9;
+  color: #64748b;
+  padding: 4px 10px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #94a3b8;
+  letter-spacing: 1px;
+  padding: 15px 10px;
+  border-bottom: 2px solid #f8fafc;
+}
+
+td {
+  padding: 18px 10px;
+  border-bottom: 1px solid #f8fafc;
+  font-size: 14px;
+  color: #334155;
+}
+
+.font-bold { font-weight: 700; color: #0D226B; }
+
+/* Status Pills */
+.status-pill {
+  padding: 6px 12px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.status-pill.approved { background: #ecfdf5; color: #10b981; }
+.status-pill.rejected { background: #fef2f2; color: #ef4444; }
+
+/* Score Tags */
+.score-tag {
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+.score-tag.high { color: #10b981; }
+.score-tag.low { color: #f59e0b; }
