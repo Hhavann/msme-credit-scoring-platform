@@ -26,7 +26,7 @@
   z-index: 0;
   opacity: 0.15;
 }
-.blob-1 { background: var(--primary); top: -10%; right: -10%; }
+.blob-1 { background: var(--secondary); top: -10%; right: -10%; }
 .blob-2 { background: var(--secondary); bottom: -10%; left: -10%; }
 
 .form-card {
