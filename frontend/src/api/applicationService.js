@@ -6,6 +6,25 @@ import apiClient from "./apiClient";
 //   return response.data;
 // };
 
+// //POST /applications/{uuid}/psychometric
+// export const submitPsychometric = async (applicationId, data) => {
+//   const response = await apiClient.post(
+//     `/applications/${applicationId}/psychometric`,
+//     data
+//   );
+//   return response.data;
+// };
+
+
+// // POST /applications/{uuid}/transactions
+// export const submitTransactions = async (applicationId, data) => {
+//   const response = await apiClient.post(
+//     `/applications/${applicationId}/transactions`,
+//     data
+//   );
+//   return response.data;
+// };
+
 //dummydata check
 export const createApplication = async (data) => {
   await new Promise((resolve) => setTimeout(resolve, 300));
@@ -16,22 +35,22 @@ export const createApplication = async (data) => {
   };
 };
 
-//POST /applications/{uuid}/psychometric
 export const submitPsychometric = async (applicationId, data) => {
-  const response = await apiClient.post(
-    `/applications/${applicationId}/psychometric`,
+  console.log("DEBUG: Sending to Backend ->", data);
+
+  await new Promise((resolve) => setTimeout(resolve, 500));
+
+  return { 
+    status: "success",
+    applicationId,
     data
-  );
-  return response.data;
+  };
 };
 
-// POST /applications/{uuid}/transactions
 export const submitTransactions = async (applicationId, data) => {
-  const response = await apiClient.post(
-    `/applications/${applicationId}/transactions`,
-    data
-  );
-  return response.data;
+  console.log("DEBUG: Transactions Data ->", data);
+  await new Promise((resolve) => setTimeout(resolve, 500));
+  return { status: "success", applicationId, data };
 };
 
 //GET /applications/{uuid}/result

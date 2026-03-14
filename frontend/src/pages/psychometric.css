@@ -1,0 +1,115 @@
+:root {
+  --primary: #0D226B;
+  --secondary: #FDBE34;
+  --bg-light: #f8fafc;
+}
+
+.psych-page {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--bg-light);
+  overflow: hidden;
+  position: relative;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Background Blobs for consistency with MSME Form */
+.bg-blob {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  filter: blur(80px);
+  z-index: 0;
+  opacity: 0.1;
+}
+.blob-1 { background: var(--primary); top: -10%; right: -10%; }
+.blob-2 { background: var(--secondary); bottom: -10%; left: -10%; }
+
+.psych-card {
+  position: relative;
+  z-index: 1;
+  width: 520px;
+  padding: 50px;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 20px 50px rgba(13, 34, 107, 0.08);
+  text-align: center;
+}
+
+.step-tag {
+  color: var(--secondary);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+.progress-text {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 40px;
+}
+
+.progress-text span {
+  color: var(--primary);
+  font-weight: bold;
+}
+
+.question-container h2 {
+  font-size: 22px;
+  color: var(--primary);
+  line-height: 1.4;
+  margin-bottom: 45px;
+  min-height: 60px; /* Prevents layout jump for different text lengths */
+}
+
+.scale {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.option-btn {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  border: 2px solid #e2e8f0;
+  font-size: 18px;
+  font-weight: 700;
+  background: white;
+  color: var(--primary);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.option-btn:hover {
+  background: var(--secondary);
+  border-color: var(--secondary);
+  transform: scale(1.15) translateY(-5px);
+  box-shadow: 0 10px 20px rgba(253, 190, 52, 0.3);
+}
+
+.labels {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.submitting-overlay {
+  margin-top: 20px;
+  font-weight: 600;
+  color: var(--primary);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
