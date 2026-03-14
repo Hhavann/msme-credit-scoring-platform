@@ -1,0 +1,78 @@
+.score-page {
+  padding: 60px 40px;
+  background: #f8fafc;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+}
+
+.score-header { margin-bottom: 40px; }
+.score-header h1 { color: #0D226B; font-size: 32px; font-weight: 800; margin: 0; }
+.score-header p { color: #94a3b8; font-size: 14px; margin-top: 5px; }
+
+.score-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  max-width: 1000px;
+}
+
+.score-card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(13, 34, 107, 0.06);
+  border: 1px solid #f1f5f9;
+}
+
+.score-card h3 {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #64748b;
+  margin-bottom: 20px;
+}
+
+.main-score { text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.score-number { font-size: 56px; font-weight: 800; color: #0D226B; }
+.score-max { font-size: 20px; color: #cbd5e1; font-weight: 400; }
+
+.score-status-badge {
+  margin-top: 15px;
+  background: #ecfdf5;
+  color: #10b981;
+  padding: 6px 16px;
+  border-radius: 100px;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.decision-info p { margin: 8px 0; font-size: 15px; color: #1e293b; }
+.status-approved { color: #10b981; }
+.loan-terms { margin-top: 15px; padding-top: 15px; }
+
+.offer-btn {
+  margin-top: 20px;
+  padding: 14px;
+  width: 100%;
+  background: #0D226B;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.offer-btn:hover {
+  transform: translateY(-2px);
+  background: #0a1b55;
+}
+
+.loading-screen {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #0D226B;
+  font-weight: 600;
+}

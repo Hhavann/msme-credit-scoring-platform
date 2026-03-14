@@ -25,6 +25,12 @@ import apiClient from "./apiClient";
 //   return response.data;
 // };
 
+// //GET /applications/{uuid}/result
+// export const getApplicationResult = async (applicationId) => {
+//   const response = await apiClient.get(`/applications/${applicationId}/result`);
+//   return response.data;
+// };
+
 //dummydata check
 export const createApplication = async (data) => {
   await new Promise((resolve) => setTimeout(resolve, 300));
@@ -53,10 +59,40 @@ export const submitTransactions = async (applicationId, data) => {
   return { status: "success", applicationId, data };
 };
 
-//GET /applications/{uuid}/result
+// GET /api/v1/applications/{uuid}/result
 export const getApplicationResult = async (applicationId) => {
-  const response = await apiClient.get(`/applications/${applicationId}/result`);
-  return response.data;
+  await new Promise((resolve) => setTimeout(resolve, 800));
+  
+  return {
+    applicationId: applicationId,
+    score: {
+      total: 742,
+      maxPossible: 850,
+      breakdown: {
+        financials: 400,
+        psychometric: 200,
+        alternativeData: 142
+      }
+    },
+    decision: {
+      status: "APPROVED",
+      grade: "B+",
+      loanTerms: {
+        offeredAmount: 15000.00,
+        interestRate: 9.5,
+        tenureMonths: 18,
+        repaymentStart: "2026-04-01"
+      }
+    },
+    visuals: {
+      cashFlowChart: [
+        { month: "Jan", val: 4000 },
+        { month: "Feb", val: 5500 },
+        { month: "Mar", val: 4800 },
+        { month: "Apr", val: 6200 }
+      ]
+    }
+  };
 };
 
 // GET /admin/applications
