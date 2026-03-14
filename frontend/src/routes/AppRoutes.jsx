@@ -1,6 +1,8 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Home from "../pages/Home";
+import Login from "../pages/Login";
+import Register from "../pages/Register";
 import MSMEForm from "../pages/MSMEForm";
 import PsychometricTest from "../pages/PsychometricTest";
 import TransactionsDashboard from "../pages/TransactionsDashboard";
@@ -13,6 +15,8 @@ function AppRoutes() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
         <Route path="/apply" element={<MSMEForm />} />
         <Route path="/psychometric" element={<PsychometricTest />} />
         <Route path="/transactions" element={<TransactionsDashboard />} />

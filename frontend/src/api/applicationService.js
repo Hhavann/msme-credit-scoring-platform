@@ -31,6 +31,10 @@ import apiClient from "./apiClient";
 //   return response.data;
 // };
 
+// POST /api/v1/auth/register
+
+// POST /api/v1/auth/login
+
 //dummydata check
 export const createApplication = async (data) => {
   await new Promise((resolve) => setTimeout(resolve, 300));

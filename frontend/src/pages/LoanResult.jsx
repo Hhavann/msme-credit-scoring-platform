@@ -44,7 +44,7 @@ export default function LoanResult() {
       <div className="result-card">
         {/* Trust Header */}
         <div className="card-header">
-          <div className="bank-logo">COMPANYNAME</div>
+          <div className="bank-logo">Kredit<span>Karo</span></div>
           <div className="doc-type">OFFICIAL LOAN DETERMINATION</div>
         </div>
 
