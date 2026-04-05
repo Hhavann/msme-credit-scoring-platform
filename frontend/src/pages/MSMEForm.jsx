@@ -4,11 +4,10 @@ import gsap from "gsap";
 import "./msmeForm.css";
 
 import { createApplication } from "../api/applicationService";
-import { saveApplicationId } from "../utils/applicationStorage";
+import { getOwnerId, saveApplicationId } from "../utils/applicationStorage";
 
-// Reusable Sub-Component for Inputs
 const FormInput = ({ label, name, type = "text", placeholder, error, onChange, className = "", min }) => (
-  <div className={`input-group animate-in ${error ? 'error' : ''} ${className}`}>
+  <div className={`input-group animate-in ${error ? "error" : ""} ${className}`}>
     <label htmlFor={name}>{label}</label>
     <input
       id={name}
@@ -16,6 +15,7 @@ const FormInput = ({ label, name, type = "text", placeholder, error, onChange, c
       name={name}
       onChange={onChange}
       placeholder={placeholder}
+      min={min}
     />
     {error && <span className="error-msg">{error}</span>}
   </div>
@@ -37,6 +37,11 @@ export default function MSMEForm() {
   });
 
   useEffect(() => {
+    if (!getOwnerId()) {
+      navigate("/login");
+      return;
+    }
+
     const ctx = gsap.context(() => {
       gsap.from(cardRef.current, { y: 40, opacity: 0, duration: 1, ease: "power4.out" });
       gsap.from(".animate-in", {
@@ -50,7 +55,7 @@ export default function MSMEForm() {
       gsap.to(progressRef.current, { width: "33%", duration: 1.2, ease: "power2.inOut", delay: 0.5 });
     });
     return () => ctx.revert();
-  }, []);
+  }, [navigate]);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -61,7 +66,7 @@ export default function MSMEForm() {
     e.preventDefault();
 
     const newErrors = {};
-    Object.keys(formData).forEach(key => {
+    Object.keys(formData).forEach((key) => {
       if (!formData[key]) newErrors[key] = "Required";
     });
 
@@ -74,9 +79,10 @@ export default function MSMEForm() {
     setLoading(true);
     try {
       const res = await createApplication({
-        ownerId: "550e8400-e29b-41d4-a716-446655440000",
+        ownerId: getOwnerId(),
         businessInfo: {
           ...formData,
+          annualRevenue: Number(formData.annualRevenue),
           legalName: formData.legalName.trim(),
           registrationId: formData.registrationId.trim(),
           industry: formData.industry.trim()
@@ -157,7 +163,7 @@ export default function MSMEForm() {
           </div>
 
           <button type="submit" className="submit-btn animate-in" disabled={loading}>
-            {loading ? <span className="loader-text">Saving...</span> : <>Continue <span className="arrow">→</span></>}
+            {loading ? <span className="loader-text">Saving...</span> : <>Continue <span className="arrow">&rarr;</span></>}
           </button>
         </form>
       </div>

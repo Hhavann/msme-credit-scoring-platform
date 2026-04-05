@@ -11,18 +11,22 @@ import "./psychometric.css";
 export default function PsychometricTest() {
   const navigate = useNavigate();
   const questionRef = useRef(null);
+  const startTimeRef = useRef(0);
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState([]);
-  const [startTime] = useState(Date.now());
   const [loading, setLoading] = useState(false);
 
   const question = questions[currentIndex];
 
   useEffect(() => {
+    startTimeRef.current = Date.now();
+  }, []);
+
+  useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.fromTo(questionRef.current, 
-        { x: 50, opacity: 0 }, 
+      gsap.fromTo(questionRef.current,
+        { x: 50, opacity: 0 },
         { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }
       );
     });
@@ -48,11 +52,12 @@ export default function PsychometricTest() {
   const submitTest = async (finalAnswers) => {
     setLoading(true);
     const applicationId = getApplicationId();
+    const elapsedMs = new Date().getTime() - startTimeRef.current;
 
     const payload = {
-      applicationId: applicationId,
+      applicationId,
       testMetadata: {
-        timeTakenSeconds: Math.floor((Date.now() - startTime) / 1000),
+        timeTakenSeconds: Math.floor(elapsedMs / 1000),
         userDevice: "Desktop"
       },
       answers: finalAnswers
@@ -60,11 +65,11 @@ export default function PsychometricTest() {
 
     try {
       await submitPsychometric(applicationId, payload);
-    
-      gsap.to(questionRef.current, { 
-        opacity: 0, 
-        y: -20, 
-        onComplete: () => navigate("/transactions") 
+
+      gsap.to(questionRef.current, {
+        opacity: 0,
+        y: -20,
+        onComplete: () => navigate("/transactions")
       });
     } catch (err) {
       console.error("Submission failed:", err);
@@ -80,7 +85,7 @@ export default function PsychometricTest() {
 
       <div className="psych-card" ref={questionRef}>
         <div className="step-tag">STEP 02/03</div>
-        
+
         <div className="progress-text">
           Question <span>{currentIndex + 1}</span> of {questions.length}
         </div>
@@ -106,7 +111,7 @@ export default function PsychometricTest() {
           <span>Strongly Disagree</span>
           <span>Strongly Agree</span>
         </div>
-        
+
         {loading && <div className="submitting-overlay">Finalizing results...</div>}
       </div>
     </div>

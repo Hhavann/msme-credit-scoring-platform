@@ -64,7 +64,7 @@ export default function TransactionsDashboard() {
     try {
       await submitTransactions(applicationId, payload);
       navigate("/dashboard");
-    } catch (err) {
+    } catch {
       console.warn("API failed, redirecting for UI flow check.");
       navigate("/dashboard");
     }
